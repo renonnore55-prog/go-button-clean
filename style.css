@@ -12,21 +12,29 @@ body {
     linear-gradient(145deg, #f7fbff 0%, #edf4f8 45%, #fff8ec 100%);
 }
 
-/* 暗転するときに、画面全体へ黒い幕を重ねます */
+/* 暗転するときに、外側から黒い幕を閉じていきます */
 body::before {
   content: "";
   position: fixed;
-  inset: 0;
+  top: 50%;
+  left: 50%;
   z-index: 5;
-  background: #000000;
-  opacity: 0;
+  width: 240vmax;
+  height: 240vmax;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: 0 0 0 180vmax #000000;
   pointer-events: none;
-  transition: opacity 4s ease;
+  transform: translate(-50%, -50%);
+  transition:
+    width 1.2s cubic-bezier(0.6, 0, 0.2, 1),
+    height 1.2s cubic-bezier(0.6, 0, 0.2, 1);
 }
 
-/* JavaScriptでこのクラスを付けると、4秒かけて真っ暗になります */
+/* JavaScriptでこのクラスを付けると、黒い外周が中心へ向かって閉じます */
 body.blackout::before {
-  opacity: 1;
+  width: 0;
+  height: 0;
 }
 
 /* 画面中央に中身を配置します */

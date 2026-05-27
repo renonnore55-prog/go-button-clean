@@ -75,6 +75,31 @@ function playBeep(frequency, duration) {
   oscillator.stop(audioContext.currentTime + duration);
 }
 
+// 電源ボタンを押したような短いクリック音を鳴らします
+function playPowerClick() {
+  if (!audioContext) {
+    return;
+  }
+
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+  const now = audioContext.currentTime;
+
+  oscillator.type = "square";
+  oscillator.frequency.setValueAtTime(1200, now);
+  oscillator.frequency.exponentialRampToValueAtTime(80, now + 0.055);
+
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(0.35, now + 0.004);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.075);
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start(now);
+  oscillator.stop(now + 0.08);
+}
+
 // GOボタンを押したときにカウントダウンを始めます
 function startCountdown() {
   let currentCount = startCount;
@@ -118,6 +143,7 @@ function startCountdown() {
         }, 3500);
 
         const blackoutTimerId = setTimeout(() => {
+          playPowerClick();
           document.body.classList.add("blackout");
         }, 4800);
 
@@ -126,7 +152,7 @@ function startCountdown() {
           hide(finalMessage);
           resetButton.classList.add("small-reset");
           show(resetButton);
-        }, 8800);
+        }, 10000);
 
         resultTimerIds = [messageTimerId, finalMessageTimerId, blackoutTimerId, resetButtonTimerId];
       }, 1000);
