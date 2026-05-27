@@ -1,0 +1,242 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172033;
+  background:
+    radial-gradient(circle at top left, rgba(53, 167, 255, 0.22), transparent 34%),
+    linear-gradient(145deg, #f7fbff 0%, #edf4f8 45%, #fff8ec 100%);
+}
+
+/* 暗転するときに、画面全体へ黒い幕を重ねます */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background: #000000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 4s ease;
+}
+
+/* JavaScriptでこのクラスを付けると、4秒かけて真っ暗になります */
+body.blackout::before {
+  opacity: 1;
+}
+
+/* 画面中央に中身を配置します */
+.app {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+/* JavaScriptで表示・非表示を切り替えるためのクラスです */
+.hidden {
+  display: none;
+}
+
+/* 最初に押す大きなGOボタンです */
+.go-button {
+  position: relative;
+  overflow: hidden;
+  width: min(72vw, 280px);
+  height: min(72vw, 280px);
+  border: 2px solid rgba(255, 255, 255, 0.72);
+  border-radius: 50%;
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 33% 24%, rgba(255, 255, 255, 0.95) 0 7%, rgba(255, 255, 255, 0.34) 8% 20%, transparent 21%),
+    radial-gradient(circle at 50% 86%, rgba(112, 0, 33, 0.46), transparent 38%),
+    linear-gradient(145deg, #ff9d5c 0%, #ff3b68 45%, #bd0039 100%);
+  font-size: clamp(4rem, 22vw, 7rem);
+  font-weight: 900;
+  letter-spacing: 0;
+  text-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.18),
+    0 5px 9px rgba(95, 0, 29, 0.45);
+  box-shadow:
+    inset 0 18px 24px rgba(255, 255, 255, 0.42),
+    inset 0 -20px 30px rgba(102, 0, 31, 0.42),
+    0 12px 0 #8d002b,
+    0 26px 42px rgba(124, 0, 38, 0.36);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+/* GOボタンの表面に光沢を入れて、丸い立体感を出します */
+.go-button::before {
+  content: "";
+  position: absolute;
+  top: 8%;
+  left: 15%;
+  width: 70%;
+  height: 36%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.06));
+  pointer-events: none;
+}
+
+/* GOボタンの内側に薄い縁を作り、押しボタンらしくします */
+.go-button::after {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 -8px 14px rgba(87, 0, 27, 0.2);
+  pointer-events: none;
+}
+
+/* ボタンを押したときに少し小さくして、押した感を出します */
+.go-button:active,
+.reset-button:active {
+  transform: scale(0.96);
+}
+
+.go-button:active {
+  transform: translateY(7px) scale(0.97);
+  box-shadow:
+    inset 0 9px 18px rgba(87, 0, 27, 0.36),
+    inset 0 -8px 18px rgba(255, 255, 255, 0.16),
+    0 5px 0 #8d002b,
+    0 13px 22px rgba(124, 0, 38, 0.28);
+}
+
+/* カウントダウンの数字です */
+.countdown {
+  font-size: clamp(6rem, 34vw, 11rem);
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* 結果画面の中身を縦に並べます */
+.result {
+  width: min(100%, 390px);
+}
+
+/* カウントダウン終了後の大きなGO文字です */
+.go-text {
+  margin: 0;
+  color: #ff4800;
+  font-size: clamp(5rem, 27vw, 9rem);
+  font-weight: 900;
+  line-height: 0.95;
+}
+
+/* 行動を促すメッセージです */
+.message {
+  margin: 22px auto 32px;
+  font-size: clamp(1.25rem, 5.2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+/* 暗転前に表示する最後のメッセージです */
+.final-message {
+  color: #bd0039;
+}
+
+/* 最後に表示する「もう一度」ボタンです */
+.reset-button {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 56px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 8px;
+  color: #ffffff;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent 42%),
+    linear-gradient(145deg, #28344d 0%, #172033 52%, #0d1320 100%);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
+  box-shadow:
+    inset 0 8px 12px rgba(255, 255, 255, 0.13),
+    inset 0 -8px 12px rgba(0, 0, 0, 0.28),
+    0 6px 0 #080d17,
+    0 16px 26px rgba(23, 32, 51, 0.28);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+/* もう一度ボタンにも光沢を入れて、立体感を出します */
+.reset-button::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 12px;
+  right: 12px;
+  height: 18px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.04));
+  pointer-events: none;
+}
+
+.reset-button:active {
+  box-shadow:
+    inset 0 5px 12px rgba(0, 0, 0, 0.34),
+    inset 0 -4px 10px rgba(255, 255, 255, 0.08),
+    0 2px 0 #080d17,
+    0 8px 16px rgba(23, 32, 51, 0.24);
+}
+
+/* 真っ暗になったあとに表示する小さな「もう一度」ボタンです */
+.reset-button.small-reset {
+  position: fixed;
+  left: 50%;
+  bottom: 32px;
+  z-index: 10;
+  width: min(42vw, 150px);
+  min-height: 42px;
+  transform: translateX(-50%);
+  border-color: rgba(255, 255, 255, 0.18);
+  font-size: 0.92rem;
+  box-shadow:
+    inset 0 6px 9px rgba(255, 255, 255, 0.1),
+    inset 0 -6px 10px rgba(0, 0, 0, 0.34),
+    0 4px 0 #060912,
+    0 12px 20px rgba(0, 0, 0, 0.46);
+}
+
+.reset-button.small-reset:active {
+  transform: translateX(-50%) translateY(3px) scale(0.96);
+  box-shadow:
+    inset 0 5px 10px rgba(0, 0, 0, 0.36),
+    inset 0 -4px 8px rgba(255, 255, 255, 0.08),
+    0 1px 0 #060912,
+    0 7px 14px rgba(0, 0, 0, 0.4);
+}
+
+/* ブラウザが自動で閉じられない場合に表示する終了画面です */
+.shutdown-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  color: rgba(255, 255, 255, 0.72);
+  background: #000000;
+  text-align: center;
+}
+
+.shutdown-screen p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}

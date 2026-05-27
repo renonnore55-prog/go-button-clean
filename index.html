@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GOボタン</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- アプリ全体を中央に配置するための入れ物です -->
+  <main class="app">
+    <!-- 最初に表示する大きなGOボタンです -->
+    <button id="startButton" class="go-button" type="button">GO!!</button>
+
+    <!-- カウントダウンの数字を表示します。最初は非表示です -->
+    <div id="countdown" class="countdown hidden" aria-live="polite"></div>
+
+    <!-- カウントダウン後に表示するメッセージです。最初は非表示です -->
+    <section id="result" class="result hidden" aria-live="polite">
+      <p class="go-text">GO</p>
+      <p id="message" class="message hidden">スマホの電源を切って、5分だけでも始めよう。</p>
+      <p id="finalMessage" class="message final-message hidden">スマホの時間は終わりです</p>
+      <button id="resetButton" class="reset-button hidden" type="button">自分との約束を破る</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
